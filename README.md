@@ -1,63 +1,44 @@
 # 👁️ OpenViretta
 
-> **Disclaimer**: None of this is powered by AI. It's all hard-coded rules.
+Viretta: The Truth Interface
 
-Upgrade your browser. Find clarity. Let’s be honest, nobody knows how to read anything online and nobody wants to keep a list of possible fallacies on their radar when they're just scrolling around.
+Transparency First: Viretta is not "powered by AI" magic. It is a deterministic, rule-based framework designed to parse the web with absolute transparency. There is no black box, no hallucination, and no hidden agenda.
 
-You read a headline, your dopamine spikes, and suddenly a blog post written in a basement looks indistinguishable from peer-reviewed science. Viretta acts as a filter that only highlights when this happens. It strips away the emotions and clickbait so you can see what matters.
+The Problem: Signal vs. Noise The modern internet is designed to spike dopamine, not deliver facts. Headlines mislead, speculation is framed as certainty, and sourcing is often nonexistent. It is exhausting to navigate constantly, and over time, the noise dilutes your ability to filter truth.
 
-## 「 Features 」
+The Solution: Viretta acts as a clarity layer for your browser. It strips away emotional loading and clickbait, highlighting the structural reality of the text you are reading. It helps you optimize your input so you can trust your output.
+Core Features
 
-*   **「 Syntax Lens 」**: Color-codes reality. Distinguishes between concrete facts, guesses ("might", "could"), and abstract modifiers.
-*   **「 Citation Proximity 」**: Measures the distance between your screen and the primary evidence. 10.0 (Source) to 1.0 (The Void).
-*   **「 Fallacy Filter 」**: Points out illogical insults, strawmen, and gaslighting.
-*   **「 Hype Filter 」**: Flags weasel words like "linked to" or "suggests" that masquerade as causality.
-*   **「 Generalization 」**: Flags when complex groups are treated as one "thing" (Othering).
-*   **「 Narrative Control Score 」**: Bias ratings based on media ownership and curated ratings.
+Syntax Lens: Distinguish instantly between what happened and what someone thinks happened.
 
----
+    Purple Line (Assertion): The text is phrased as a definitive fact.
 
-## 「 Installation 」
+    Purple Dotted (Speculation): The author is hedging ("might," "could," "believes").
 
-### Chrome / Edge / Brave
-1. Clone this repository.
-2. Go to `chrome://extensions/`.
-3. Enable **Developer mode** (top right).
-4. Click **Load unpacked** and select the `src/` directory.
+    Impact: See the difference between scientific consensus and influencer speculation at a glance.
 
-### Firefox
-1. Clone this repository.
-2. Go to `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on...**.
-4. Select `src/manifest-firefox.json`.
-   * *Note: To make it permanent, you need to rename `manifest-firefox.json` to `manifest.json` or use the provided build scripts.*
+Citation Proximity: Visualizes the distance between your screen and the primary evidence.
 
----
+    10.0 (Source): You are looking at raw data or a primary document.
 
-## 「 For Developers 」
+    9.0 (Direct Link): One click away from the source.
 
-The logic is powered by a set of linguistic markers and a concreteness dictionary.
+    2.0 (Hearsay): No citations found. Proceed with caution.
 
-### Project Structure
-- `src/`: Core extension source code.
-- `data/`: Linguistic rules, gold lists, and datasets.
-- `scripts/`: Python scripts to compile the linguistic markers into optimized JSON.
-- `tests/`: A comprehensive test suite for logical parsing and accuracy.
+    1.0 (The Void): Pure speculation. Useful for entertainment, dangerous for decision-making.
 
-### Building the Linguistic Data
-If you modify the rules in the Python scripts, run them to regenerate the JSON artifacts:
-```bash
-python3 scripts/build_linguist.py
-python3 scripts/build_razor.py
-```
+Logic & Fallacy Filters
 
----
+    Fallacy Filter: Highlights logical inconsistencies and ad hominem attacks, separating valid arguments from emotional insults.
 
-## 「 Data & Privacy 」
-We don't collect any data. The extension needs to see the words on the page to parse them locally. That's it. No external calls, no telemetry, no nonsense.
+    Hype Filter: Flags correlation/causation errors (e.g., "linked to," "suggests") so you aren't misled by coincidences.
 
-## 「 NON-ACQUISITION CHARTER 」
-We operate under a strict Non-Acquisition Charter. If this text disappears, or if we announce a partnership with a major media conglomerate, assume the integrity of this extension has been compromised.
+    Generalization Detector: Identifies when complex groups are reduced to a single stereotype ("Othering"), helping you spot bias in real-time.
 
-## 「 License 」
-This project is open-source under the [MIT License](LICENSE).
+Bias Score: Contextualizes what you read based on ownership and funding. If a media outlet is owned by a conglomerate with conflicting interests regarding the topic at hand, Viretta ensures you know before you read.
+
+Our Pledge
+
+Privacy by Design: We do not collect the data this extension parses. Viretta analyzes text locally on your screen to provide its overlay. We do not want your browsing history, and we don't build profiles.
+
+Non-Acquisition Charter: We operate under a strict Non-Acquisition Charter. We are built to be an independent filter, not a data asset for a media giant. If we are ever acquired by a major media conglomerate, we consider the integrity of this tool compromised.
