@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Viretta Lens Rack</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        /* Modern styles for a cleaner interface */
+        .status-bar {
+            background: #1e293b;
+            padding: 8px 12px;
+            border-top: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+        .reload-btn {
+            background: #9333ea;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .reload-btn.hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <!-- ANIMATED GLASSES LOGO (Rectangular Fanned Style) -->
+        <svg class="glasses-svg" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bridge -->
+            <path d="M 44 28 Q 50 18 56 28" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" />
+
+            <!-- LEFT EYE GROUP (Tilted Counter-Clockwise) -->
+            <g transform="rotate(-12, 28, 30)">
+                <!-- Lens 1: Syntax (Fanned Top) -->
+                <rect id="lens-syntax" x="8" y="18" width="40" height="24" rx="2" fill="#9333ea" class="lens-part" transform="rotate(-8, 28, 30)" />
+                <!-- Lens 2: Citation (Main) -->
+                <rect id="lens-citation" x="8" y="18" width="40" height="24" rx="2" fill="#2563eb" class="lens-part" />
+                <!-- Frame (Indigo-ish) -->
+                <rect x="8" y="18" width="40" height="24" rx="2" fill="none" stroke="#818cf8" stroke-width="3" />
+            </g>
+
+            <!-- RIGHT EYE GROUP (Tilted Clockwise) -->
+            <g transform="rotate(12, 72, 30)">
+                <!-- Lens 3: Fallacy (Fanned Top) -->
+                <rect id="lens-fallacy" x="52" y="18" width="40" height="24" rx="2" fill="#f97316" class="lens-part" transform="rotate(8, 72, 30)" />
+                <!-- Lens 4: Causation (Main) -->
+                <rect id="lens-causation" x="52" y="18" width="40" height="24" rx="2" fill="#eab308" class="lens-part" />
+                <!-- Frame (Red-ish) -->
+                <rect x="52" y="18" width="40" height="24" rx="2" fill="none" stroke="#f87171" stroke-width="3" />
+            </g>
+        </svg>
+        <h1>VIRETTA <span class="version">v3.0.8</span></h1>
+    </div>
+
+    <div class="lens-rack">
+        
+        <!-- GLOBAL TOGGLE: SLEEP MODE -->
+        <div class="lens-control global-sleep">
+            <div class="lens-info">
+                <span class="lens-name">GLOBAL SLEEP MODE</span>
+                <span class="lens-desc">Instantly hide all Viretta overlays</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-global-hide">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div style="border-bottom: 1px solid #334155; margin: 10px 0;"></div>
+        
+        <!-- LENS 1: SYNTAX (The Structural) -->
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">SYNTAX</span>
+                <span class="lens-desc">Structurally Sound vs. Opinionated</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-syntax" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 2: CITATION (Source Checker) -->
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">CITATION PROXIMITY</span>
+                <span class="lens-desc">Shows how far you are from the proof</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-citation" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 3: FALLACY (Bad Logic Detector) -->
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">FALLACY FILTER</span>
+                <span class="lens-desc">Flags Insults, Strawmen, Gaslighting, etc.</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-fallacy" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 4: CAUSATION (The Hype Filter) -->
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">HYPE FILTER</span>
+                <span class="lens-desc">Separates "causation" from "random coincidence"</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-causation" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 5: GENERALIZATION ALERT -->
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">GENERALIZATION</span>
+                <span class="lens-desc">Flags when complex groups are treated as one "thing"</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-essentialism" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 6: NARRATIVE CONTROL -->
+        <div class="lens-control" id="ctrl-ncs">
+            <div class="lens-info">
+                <span class="lens-name">NARRATIVE CONTROL</span>
+                <span class="lens-desc">Based on Media Ownership and Viretta Bias Ratings</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-ncs">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <!-- LENS 7: SUMMARY -->
+        <div class="lens-control" id="ctrl-summary">
+            <div class="lens-info">
+                <span class="lens-name">SUMMARY</span>
+                <span class="lens-desc">Key sentences + fallacy report card</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="toggle-summary">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+    </div>
+
+    <div class="status-bar">
+        <span>STATUS: <span id="system-status">ACTIVE</span></span>
+        <button id="reload-btn" class="reload-btn hidden">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 4v6h-6"></path>
+                <path d="M1 20v-6h6"></path>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            RELOAD
+        </button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

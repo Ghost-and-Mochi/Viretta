@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viretta Comprehensive Test Suite</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #9333ea;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #9333ea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1em;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #9333ea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background: #4b5563;
+            cursor: not-allowed;
+            transform: none;
+        }
+        button.secondary {
+            background: #374151;
+        }
+        button.secondary:hover {
+            background: #4b5563;
+        }
+        .status-bar {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-item {
+            text-align: center;
+        }
+        .status-number {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .status-label {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        .passed .status-number { color: #34d399; }
+        .failed .status-number { color: #f87171; }
+        .total .status-number { color: #60a5fa; }
+        .rate .status-number { color: #fbbf24; }
+        .progress-bar {
+            height: 8px;
+            background: #374151;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #9333ea, #34d399);
+            transition: width 0.3s ease;
+        }
+        .test-results {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .result-header {
+            background: #334155;
+            padding: 15px 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .result-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .result-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-icon {
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+        .result-item.pass .result-icon { color: #34d399; }
+        .result-item.fail .result-icon { color: #f87171; }
+        .result-name {
+            flex-grow: 1;
+        }
+        .result-error {
+            font-size: 0.85em;
+            color: #f87171;
+            margin-top: 5px;
+            font-family: monospace;
+            background: #1f2937;
+            padding: 8px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .log-area {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        .log-line {
+            margin: 4px 0;
+        }
+        .log-line.pass { color: #34d399; }
+        .log-line.fail { color: #f87171; }
+        .log-line.info { color: #60a5fa; }
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            font-size: 0.9em;
+            border-radius: 20px;
+        }
+        .filter-btn.active {
+            background: #7c3aed;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .loading.active {
+            display: block;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #374151;
+            border-top-color: #9333ea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Viretta Test Suite</h1>
+            <p class="subtitle">Comprehensive Testing for Pattern Detection Accuracy</p>
+        </header>
+
+        <div class="controls">
+            <button id="runAllBtn" onclick="runAllTests()">🚀 Run All Tests</button>
+            <button id="runPatternBtn" class="secondary" onclick="runPatternTestsOnly()">Pattern Tests</button>
+            <button id="runEdgeBtn" class="secondary" onclick="runEdgeCaseTestsOnly()">Edge Case Tests</button>
+            <button id="runNormBtn" class="secondary" onclick="runNormalizationTestsOnly()">Normalization Tests</button>
+            <button id="runAccuracyBtn" class="secondary" onclick="runAccuracyTestsOnly()">📊 Accuracy Metrics</button>
+            <button id="runStressBtn" class="secondary" onclick="runStressTestsOnly()">⚡ Stress Tests</button>
+            <button id="runRealWorldBtn" class="secondary" onclick="runRealWorldTestsOnly()">🌍 Real-World Corpus</button>
+            <button id="clearBtn" class="secondary" onclick="clearResults()">Clear Results</button>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item passed">
+                <div class="status-number" id="passedCount">0</div>
+                <div class="status-label">Passed</div>
+            </div>
+            <div class="status-item failed">
+                <div class="status-number" id="failedCount">0</div>
+                <div class="status-label">Failed</div>
+            </div>
+            <div class="status-item total">
+                <div class="status-number" id="totalCount">0</div>
+                <div class="status-label">Total</div>
+            </div>
+            <div class="status-item rate">
+                <div class="status-number" id="successRate">0%</div>
+                <div class="status-label">Success Rate</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div>Running tests...</div>
+        </div>
+
+        <div class="test-results" id="results" style="display: none;">
+            <div class="result-header">
+                <span>Test Results</span>
+                <span id="filterLabel">Showing: All</span>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterResults('all')">All</button>
+                <button class="filter-btn" onclick="filterResults('fail')">Failed Only</button>
+                <button class="filter-btn" onclick="filterResults('pass')">Passed Only</button>
+            </div>
+            <div class="result-list" id="resultList"></div>
+        </div>
+
+        <div class="log-area" id="logArea">
+            <div class="log-line info">Viretta Test Suite Ready</div>
+            <div class="log-line info">Click "Run All Tests" to begin</div>
+        </div>
+    </div>
+
+    <!-- Load test framework and tests -->
+    <script src="test_framework.js"></script>
+    <script src="test_patterns.js"></script>
+    <script src="test_edge_cases.js"></script>
+    <script src="test_normalization.js"></script>
+    <script src="test_accuracy_metrics.js"></script>
+    <script src="test_stress_performance.js"></script>
+    <script src="test_realworld_corpus.js"></script>
+
+    <script>
+        let allResults = [];
+        let currentFilter = 'all';
+
+        // Load linguist.json data
+        async function loadTestData() {
+            try {
+                // Try loading from same directory first (tests folder)
+                let response = await fetch('expanded_linguist.json');
+                if (!response.ok) {
+                    // Fall back to parent directory
+                    response = await fetch('../linguist.json');
+                }
+                const linguistData = await response.json();
+
+                // Load gold list
+                let goldResponse = await fetch('../gold_list.json');
+                const goldList = await goldResponse.json();
+
+                // Set the mock data
+                window.VirettaTest.setMockData(linguistData, goldList);
+                log('Loaded linguist data: ' + Object.keys(linguistData).length + ' categories', 'info');
+                log('Loaded gold list: ' + goldList.length + ' domains', 'info');
+                return true;
+            } catch (error) {
+                log('Error loading test data: ' + error.message, 'fail');
+                return false;
+            }
+        }
+
+        function log(message, type = 'info') {
+            const logArea = document.getElementById('logArea');
+            const line = document.createElement('div');
+            line.className = 'log-line ' + type;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logArea.appendChild(line);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+
+        function updateStats(passed, failed, total) {
+            document.getElementById('passedCount').textContent = passed;
+            document.getElementById('failedCount').textContent = failed;
+            document.getElementById('totalCount').textContent = total;
+            const rate = total > 0 ? ((passed / total) * 100).toFixed(1) : 0;
+            document.getElementById('successRate').textContent = rate + '%';
+            document.getElementById('progressFill').style.width = rate + '%';
+        }
+
+        function displayResults(results) {
+            allResults = results;
+            const resultList = document.getElementById('resultList');
+            resultList.innerHTML = '';
+
+            const filtered = currentFilter === 'all'
+                ? results
+                : results.filter(r => r.status.toLowerCase() === currentFilter);
+
+            document.getElementById('filterLabel').textContent = `Showing: ${currentFilter.charAt(0).toUpperCase() + currentFilter.slice(1)} (${filtered.length})`;
+
+            for (const result of filtered) {
+                const item = document.createElement('div');
+                item.className = 'result-item ' + result.status.toLowerCase();
+
+                let html = `
+                    <span class="result-icon">${result.status === 'PASS' ? '✅' : '❌'}</span>
+                    <div class="result-name">
+                        <div>${result.name}</div>
+                `;
+
+                if (result.error) {
+                    html += `<div class="result-error">${result.error}</div>`;
+                }
+
+                html += '</div>';
+                item.innerHTML = html;
+                resultList.appendChild(item);
+            }
+
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function filterResults(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayResults(allResults);
+        }
+
+        function setButtonsDisabled(disabled) {
+            document.querySelectorAll('button').forEach(btn => btn.disabled = disabled);
+        }
+
+        async function runAllTests() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('results').style.display = 'none';
+
+            log('='.repeat(50), 'info');
+            log('Starting comprehensive test suite...', 'info');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+
+            // Run all test suites
+            try {
+                if (window.runPatternTests) {
+                    log('Running pattern detection tests...', 'info');
+                    await window.runPatternTests(framework);
+                }
+                if (window.runEdgeCaseTests) {
+                    log('Running edge case tests...', 'info');
+                    await window.runEdgeCaseTests(framework);
+                }
+                if (window.runNormalizationTests) {
+                    log('Running normalization tests...', 'info');
+                    await window.runNormalizationTests(framework);
+                }
+                if (window.runAccuracyTests) {
+                    log('Running accuracy & metrics tests...', 'info');
+                    await window.runAccuracyTests(framework);
+                }
+                if (window.runStressTests) {
+                    log('Running stress & performance tests...', 'info');
+                    await window.runStressTests(framework);
+                }
+                if (window.runRealWorldCorpusTests) {
+                    log('Running real-world corpus tests...', 'info');
+                    await window.runRealWorldCorpusTests(framework);
+                }
+            } catch (error) {
+                log('Test execution error: ' + error.message, 'fail');
+            }
+
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            log('='.repeat(50), 'info');
+            log(`Tests complete: ${results.passed} passed, ${results.failed} failed`,
+                results.failed > 0 ? 'fail' : 'pass');
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runPatternTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runPatternTests) {
+                await window.runPatternTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runEdgeCaseTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runEdgeCaseTests) {
+                await window.runEdgeCaseTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runNormalizationTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runNormalizationTests) {
+                await window.runNormalizationTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runAccuracyTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runAccuracyTests) {
+                await window.runAccuracyTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runStressTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runStressTests) {
+                await window.runStressTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        async function runRealWorldTestsOnly() {
+            setButtonsDisabled(true);
+            document.getElementById('loading').classList.add('active');
+
+            const loaded = await loadTestData();
+            if (!loaded) {
+                setButtonsDisabled(false);
+                document.getElementById('loading').classList.remove('active');
+                return;
+            }
+
+            const framework = new window.VirettaTest.Framework();
+            if (window.runRealWorldCorpusTests) {
+                await window.runRealWorldCorpusTests(framework);
+            }
+            const results = await framework.run();
+
+            updateStats(results.passed, results.failed, results.total);
+            displayResults(results.results);
+
+            document.getElementById('loading').classList.remove('active');
+            setButtonsDisabled(false);
+        }
+
+        function clearResults() {
+            document.getElementById('resultList').innerHTML = '';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('logArea').innerHTML = '<div class="log-line info">Results cleared</div>';
+            updateStats(0, 0, 0);
+            allResults = [];
+        }
+
+        // Auto-run on page load (optional)
+        // window.onload = runAllTests;
+    </script>
+</body>
+</html>

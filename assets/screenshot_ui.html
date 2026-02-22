@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Viretta UI</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        /* Override body for screenshot framing */
+        body {
+            margin: 0;
+            padding: 0;
+            width: 320px;
+            height: 400px; /* Force height for capture */
+            overflow: hidden;
+            background-color: #0f172a;
+        }
+        /* Ensure switches look active */
+        #toggle-syntax + .slider { background-color: #9333ea; }
+        #toggle-syntax + .slider:before { transform: translateX(20px); background-color: #fff; }
+        
+        #toggle-citation + .slider { background-color: #2563eb; }
+        #toggle-citation + .slider:before { transform: translateX(20px); background-color: #fff; }
+        
+        #toggle-fallacy + .slider { background-color: #f97316; }
+        #toggle-fallacy + .slider:before { transform: translateX(20px); background-color: #fff; }
+
+        /* Causation OFF for variety, or ON? Let's turn all ON for the "Power" shot */
+        #toggle-causation + .slider { background-color: #eab308; }
+        #toggle-causation + .slider:before { transform: translateX(20px); background-color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="icons/icon.png" class="logo">
+        <h1>VIRETTA <span class="version">v3.0.5</span></h1>
+    </div>
+
+    <div class="lens-rack">
+        
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">EPISTEMIC LENS</span>
+                <span class="lens-desc">Structurally Sound vs. Opinion (Syntax)</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">CITATION GAUGE</span>
+                <span class="lens-desc">Scientific Truth Proximity</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">FALLACY FILTER</span>
+                <span class="lens-desc">Ad Hominem / Strawman</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="lens-control">
+            <div class="lens-info">
+                <span class="lens-name">CAUSATION RAZOR</span>
+                <span class="lens-desc">Detects "Linked To" Traps</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+    </div>
+
+    <div class="status-bar">
+        STATUS: <span id="system-status" style="color:#059669; font-weight:bold;">ACTIVE</span>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Viretta 2.5 Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+        p { margin-bottom: 20px; }
+        h2 { margin-top: 40px; border-bottom: 2px solid #eee; }
+        .instructions { background: #f1f5f9; padding: 15px; border-left: 4px solid #3b82f6; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <h1>Viretta 2.5: The Cognitive Lens Rack</h1>
+    
+    <div class="instructions">
+        <strong>How to Test:</strong>
+        <ol>
+            <li>Open the Extension Popup (Click the Viretta Icon).</li>
+            <li>Toggle "FALLACY FILTER" and "CAUSATION RAZOR" to ON.</li>
+            <li>Refresh this page.</li>
+        </ol>
+    </div>
+
+    <h2>1. Causation Razor (Should be Yellow Highlight)</h2>
+    <p>New study links coffee consumption to longer life.</p>
+    <p>Ice cream sales are correlated with shark attacks.</p>
+    <p>Recent data suggests that video games cause violence.</p>
+
+    <h2>2. Fallacy Filter (Should be Orange Squiggle)</h2>
+    <p>He is just a paid shill for the industry.</p>
+    <p>You are either with us or against us.</p>
+    <p>So you're saying we should just give up?</p>
+
+    <h2>3. Epistemic Syntax (Should be Red/Purple Underlines)</h2>
+    <p>The sky is blue.</p>
+    <p>It might rain tomorrow.</p>
+    <p>Critics say the plan is unfair.</p>
+
+    <script src="test_linguist.js"></script>
+</body>
+</html>

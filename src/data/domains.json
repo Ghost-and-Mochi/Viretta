@@ -1,0 +1,140 @@
+{
+  "msnbc.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Comcast (NBCUniversal)",
+    "bias": "Partisan Enforcer (D)"
+  },
+  "nbcnews.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Comcast (NBCUniversal)",
+    "bias": "Establishment Center"
+  },
+  "cnbc.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Comcast (NBCUniversal)",
+    "bias": "Corporate/Financial"
+  },
+  "abcnews.go.com": {
+    "ncs": 8.5,
+    "category": "MANUFACTURED",
+    "owner": "Disney",
+    "bias": "Brand Safe / Corporate"
+  },
+  "cnn.com": {
+    "ncs": 8.5,
+    "category": "MANUFACTURED",
+    "owner": "Warner Bros. Discovery",
+    "bias": "Institutional / State Dept Alignment"
+  },
+  "foxnews.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Fox Corp (Murdoch)",
+    "bias": "Controlled Opposition (R)"
+  },
+  "nypost.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "News Corp (Murdoch)",
+    "bias": "Sensationalist Right"
+  },
+  "wsj.com": {
+    "ncs": 8.5,
+    "category": "MANUFACTURED",
+    "owner": "News Corp (Murdoch)",
+    "bias": "Capital Establishment"
+  },
+  "nytimes.com": {
+    "ncs": 8.0,
+    "category": "MANUFACTURED",
+    "owner": "Sulzberger Trust",
+    "bias": "Agenda Setting / Access Journalism"
+  },
+  "washingtonpost.com": {
+    "ncs": 8.0,
+    "category": "MANUFACTURED",
+    "owner": "Jeff Bezos (Nash Holdings)",
+    "bias": "Establishment / Gov Contractor"
+  },
+  "reddit.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Advance Publications / IPO",
+    "bias": "Algorithmic Consensus (Aggregated)"
+  },
+  "facebook.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Meta",
+    "bias": "Sanitized Feed / Deprioritization"
+  },
+  "instagram.com": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Meta",
+    "bias": "Sanitized Feed"
+  },
+  "threads.net": {
+    "ncs": 9.0,
+    "category": "MANUFACTURED",
+    "owner": "Meta",
+    "bias": "Sanitized Feed"
+  },
+  "google.com": {
+    "ncs": 7.5,
+    "category": "MANUFACTURED",
+    "owner": "Alphabet",
+    "bias": "Authority Bias"
+  },
+  "youtube.com": {
+    "ncs": 7.0,
+    "category": "MANUFACTURED",
+    "owner": "Alphabet",
+    "bias": "Advertiser Friendly / Demonetization"
+  },
+  "bbc.com": {
+    "ncs": 6.0,
+    "category": "CURATED",
+    "owner": "Public (State Charter)",
+    "bias": "State Alignment (Soft)"
+  },
+  "npr.org": {
+    "ncs": 6.0,
+    "category": "CURATED",
+    "owner": "Non-Profit / Corp Underwriting",
+    "bias": "Liberal Consensus"
+  },
+  "aljazeera.com": {
+    "ncs": 7.0,
+    "category": "MANUFACTURED",
+    "owner": "State of Qatar",
+    "bias": "Foreign Policy Critic / Domestic State Tool"
+  },
+  "rt.com": {
+    "ncs": 10.0,
+    "category": "MANUFACTURED",
+    "owner": "State of Russia (Kremlin)",
+    "bias": "State Propaganda / Destabilization"
+  },
+  "medium.com": {
+    "ncs": 5.0,
+    "category": "CURATED",
+    "owner": "A Medium Corp",
+    "bias": "Algorithmic Soft Consensus"
+  },
+  "substack.com": {
+    "ncs": 3.0,
+    "category": "VOLATILE",
+    "owner": "Substack Inc",
+    "bias": "Decentralized / Writer Owned"
+  },
+  "4chan.org": {
+    "ncs": 1.0,
+    "category": "VOLATILE",
+    "owner": "Hiroyuki Nishimura",
+    "bias": "Anarchic / High Entropy"
+  }
+}

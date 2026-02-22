@@ -1,0 +1,30 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Extension builds
+*.zip
+*.crx
+*.xpi
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+ENV/
+
+# Data artifacts (if they are large, but here they are small enough to include)
+# src/data/brysbaert_corpus.csv
+
+# Local testing
+.gemini/
+.vscode/
+.idea/
